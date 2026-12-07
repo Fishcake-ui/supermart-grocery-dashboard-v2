@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supermarket Sales Analysis Dashboard | Abdulazeem Shaikh</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ss.css">
+<style>html,body{margin:0;background:#F2F4F3}</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<div class="pp db" id="dash"><div class="pp-wrap">
+<header class="db-head">
+  <div><div class="db-tag">BlinkIT supermarket · Sales analysis</div><h1>Supermarket Sales Analysis Dashboard</h1></div>
+  <div class="db-by">Prepared by <b>Abdulazeem Shaikh</b></div>
+</header>
+<p class="db-lede"><b data-draw="kv" data-source="kpi" data-field="records" data-row="0" data-fmt="int">—</b> product records across <b data-draw="kv" data-source="kpi" data-field="outlets" data-row="0" data-fmt="int">—</b> outlets total <b data-draw="kv" data-source="kpi" data-field="total_sales" data-row="0" data-fmt="inr">—</b> in sales. Four categories bring half of it, and outlet totals depend on how many products an outlet carries, not on what each product sells for.</p>
+
+<div class="pp-controls">
+  <label>Outlet type<select data-param="otype" aria-label="Outlet type"><option value="">All outlet types</option><option value="Grocery Store">Grocery Store</option><option value="Supermarket Type1">Supermarket Type1</option><option value="Supermarket Type2">Supermarket Type2</option><option value="Supermarket Type3">Supermarket Type3</option></select></label>
+  <label>Location<select data-param="tier" aria-label="Location tier"><option value="">All tiers</option><option value="Tier 1">Tier 1</option><option value="Tier 2">Tier 2</option><option value="Tier 3">Tier 3</option></select></label>
+  <label>Fat content<select data-param="fat" aria-label="Fat content"><option value="">Low Fat and Regular</option><option value="Low Fat">Low Fat</option><option value="Regular">Regular</option></select></label>
+  <button class="pp-btn" type="button" data-reset="1">Reset</button>
+  <span class="pp-scope" data-draw="scope"></span>
+</div>
+<div class="pp-toc"><button type="button" data-goto="s1">1 Overall performance</button><button type="button" data-goto="s2">2 Categories and outlet types</button><button type="button" data-goto="s3">3 Outlets and relationships</button><button type="button" data-goto="s4">4 Statistical analysis</button><button type="button" data-goto="notes">Methods and data notes</button></div>
+
+<section class="db-sec" id="s1">
+  <div class="db-sec-h"><span class="db-num">1</span><h2>Overall sales performance</h2></div>
+  <p class="db-q">Objective: <i>evaluate overall performance and key sales metrics.</i></p>
+  <div class="db-kpis">
+    <div class="db-kpi"><span class="l">Total sales revenue</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="total_sales" data-row="0" data-fmt="inr">—</span></div>
+    <div class="db-kpi"><span class="l">Average sales per record</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="avg_sales" data-row="0" data-fmt="inr2">—</span></div>
+    <div class="db-kpi o"><span class="l">Average visibility</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="avg_vis" data-row="0" data-fmt="dec4">—</span><span class="s">Excluding zero values: <b data-draw="kv" data-source="kpi" data-field="avg_vis_nonzero" data-row="0" data-fmt="dec4">—</b></span></div>
+    <div class="db-kpi g"><span class="l">Records</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="records" data-row="0" data-fmt="int">—</span></div>
+    <div class="db-kpi g"><span class="l">Distinct items</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="items" data-row="0" data-fmt="int">—</span></div>
+    <div class="db-kpi g"><span class="l">Outlets</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="outlets" data-row="0" data-fmt="int">—</span></div>
+    <div class="db-kpi t"><span class="l">Average rating</span><span class="v dash-skeleton" data-draw="kv" data-source="kpi" data-field="avg_rating" data-row="0" data-fmt="dec2">—</span><span class="s">Out of 5</span></div>
+  </div>
+  <div class="pp-grid pp-two" style="margin-top:12px">
+    <div class="db-card"><h3>What the Sales column measures</h3><p class="db-sub">The same item shows almost the same Sales value in every outlet, so each value behaves like the item's price rather than revenue earned by that outlet.</p>
+      <div class="db-tests">
+        <div class="db-test"><span class="h">Same item across outlets</span><span class="v"><span data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Median variation of the same item across outlets (CV %25)" data-fmt="dec2">—</span>%</span><span class="r">Typical variation of one item's value</span></div>
+        <div class="db-test"><span class="h">Across all records</span><span class="v"><span data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Variation across all records (CV %25)" data-fmt="dec2">—</span>%</span><span class="r">Variation between different items</span></div>
+        <div class="db-test"><span class="h">Distinct items</span><span class="v" data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Distinct items" data-fmt="int">—</span><span class="r">Each sold in up to 10 outlets</span></div>
+      </div>
+    </div>
+    <div class="db-card"><h3>Product visibility</h3><p class="db-sub">Share of display space per item. <b data-draw="kv" data-source="kpi" data-field="zero_vis" data-row="0" data-fmt="int">—</b> records in view show exactly 0 (terracotta), which is a data error for a product on sale.</p><div class="pp-chart" data-draw="ch_vis_hist"></div></div>
+  </div>
+  <div class="db-insight"><p>Total sales are <b data-draw="kv" data-source="kpi" data-field="total_sales" data-row="0" data-fmt="inr">—</b> with an average of <b data-draw="kv" data-source="kpi" data-field="avg_sales" data-row="0" data-fmt="inr2">—</b> per record. Because one item has the same value in every outlet, total sales measure the price of the range on shelf: an outlet sells more in total by carrying more items, not by charging more.</p></div>
+</section>
+
+<section class="db-sec" id="s2">
+  <div class="db-sec-h"><span class="db-num">2</span><h2>Product category and sales comparison</h2></div>
+  <p class="db-q">Objective: <i>find the highest and lowest categories and compare outlet types.</i></p>
+  <div class="db-card"><h3>Top four categories vs all the rest</h3><p class="db-sub">Share of total sales in view.</p><div class="pp-chart short" style="min-height:90px" data-draw="ch_cr4"></div></div>
+  <div class="pp-grid pp-two" style="margin-top:18px">
+    <div class="db-card"><h3>Total sales by category</h3><p class="db-sub">Top four in teal, bottom three in terracotta.</p><div class="pp-chart tall" data-draw="ch_cat"></div></div>
+    <div class="db-card"><h3>Total sales by outlet type</h3><p class="db-sub">Total, number of records and average per record.</p><div class="pp-chart short" data-draw="ch_otype"></div>
+      <p class="pp-cap">Supermarket Type1 leads because it covers six of the ten outlets. Per record, every outlet type averages close to the same value.</p></div>
+  </div>
+  <div class="db-insight"><p>Fruits and Vegetables, Snack Foods, Household and Frozen Foods bring <b data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Top-4 category share (CR4, %25)" data-fmt="dec2">—</b>% of all sales; the other twelve categories share the rest. Fruits and Vegetables is the highest category and Seafood the lowest. Category rank follows how many records each category has, so the gaps reflect range size more than demand.</p></div>
+</section>
+
+<section class="db-sec" id="s3">
+  <div class="db-sec-h"><span class="db-num">3</span><h2>Outlet performance and sales relationships</h2></div>
+  <p class="db-q">Objective: <i>compare outlets and test how visibility relates to sales.</i></p>
+  <div class="pp-grid pp-two">
+    <div class="db-card"><h3>Sales by outlet, Low Fat and Regular</h3><p class="db-sub">Ten outlets with type and tier. The fat filter is ignored here so both parts always show.</p><div class="pp-chart tall" data-draw="ch_outlet_fat"></div></div>
+    <div class="db-card"><h3>Category share inside each outlet type</h3><p class="db-sub">Each column adds to 100%. Darker cells hold a larger share of that outlet type's sales.</p><div class="pp-chart tall" data-draw="ch_cat_otype"></div></div>
+    <div class="db-card"><h3>Visibility vs sales: average by decile</h3><p class="db-sub">Records with visibility above 0, split into ten equal groups. A real link would make this line climb or fall. Correlation in view: r = <b data-draw="kv" data-source="vis_r" data-fmt="dec3">—</b>.</p><div class="pp-chart" data-draw="ch_vis_dec"></div></div>
+    <div class="db-card"><h3>Visibility vs sales: every record</h3><p class="db-sub">Heat map of record counts. Darker = more records.</p><div class="pp-chart" data-draw="ch_vis_heat"></div></div>
+  </div>
+  <div class="db-insight"><p>Outlets differ in total sales only because of how many items they stock: an outlet's total moves almost one-for-one with its record count (r = <b data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Correlation of outlet total with record count" data-fmt="dec3">—</b>). The two Grocery Stores carry far fewer items and so sell far less. Every outlet keeps a similar Low Fat to Regular split and a similar category mix. Visibility has no link to sales, so giving an item more shelf space is not, on this evidence, a way to raise its sales value.</p>
+  <div class="db-ev"><span>Visibility vs sales r = <b data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Pearson r (all records)" data-fmt="dec3">—</b>, p = <b data-draw="kv" data-source="stats" data-field="p_value" data-where="statistic=Pearson r (all records)" data-fmt="pval">—</b></span><span>Same category mix in every outlet type, p = <b data-draw="kv" data-source="stats" data-field="p_value" data-where="group=Category mix vs outlet type" data-fmt="pval">—</b></span><span>Same fat mix in every outlet, p = <b data-draw="kv" data-source="stats" data-field="p_value" data-where="group=Fat mix vs outlet" data-fmt="pval">—</b></span></div></div>
+</section>
+
+<section class="db-sec" id="s4">
+  <div class="db-sec-h"><span class="db-num">4</span><h2>Statistical analysis of sales</h2></div>
+  <p class="db-q">Objective: <i>understand the distribution, variation and unusual values.</i></p>
+  <div class="db-card"><h3>Descriptive statistics</h3><p class="db-sub">Sales value per record, for the filters in view.</p>
+    <div class="db-stat">
+      <div><span class="h">Average</span><span class="v" data-draw="kv" data-source="desc" data-field="mean" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Median</span><span class="v" data-draw="kv" data-source="desc" data-field="median" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Minimum</span><span class="v" data-draw="kv" data-source="desc" data-field="min" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Maximum</span><span class="v" data-draw="kv" data-source="desc" data-field="max" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Standard deviation</span><span class="v" data-draw="kv" data-source="desc" data-field="sd" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Coefficient of variation</span><span class="v"><span data-draw="kv" data-source="desc" data-field="cv_pct" data-row="0" data-fmt="dec2">—</span>%</span></div>
+      <div><span class="h">Interquartile range</span><span class="v" data-draw="kv" data-source="desc" data-field="iqr" data-row="0" data-fmt="inr2">—</span></div>
+      <div><span class="h">Outliers (1.5 × IQR)</span><span class="v" data-draw="kv" data-source="desc" data-field="outliers" data-row="0" data-fmt="int">—</span></div>
+    </div>
+  </div>
+  <div class="pp-grid pp-two" style="margin-top:18px">
+    <div class="db-card"><h3>Distribution of sales values</h3><p class="db-sub">Bins of ₹10. Mean and median almost coincide, so the spread is nearly symmetric and flat-topped.</p><div class="pp-chart" data-draw="ch_sales_hist"></div></div>
+    <div class="db-card"><h3>Unusually high or low records</h3><p class="db-sub">No record lies outside the IQR fences (<b data-draw="kv" data-source="desc" data-field="lo_fence" data-row="0" data-fmt="inr2">—</b> to <b data-draw="kv" data-source="desc" data-field="hi_fence" data-row="0" data-fmt="inr2">—</b>). These are the records more than 2 standard deviations from the mean (full-sample z-scores).</p>
+      <div class="pp-tw"><table aria-label="Unusual records"><thead><tr><th>Item</th><th>Category</th><th>Outlet</th><th class="n">Sales</th><th class="n">z-score</th></tr></thead><tbody data-draw="tb_unusual"></tbody></table></div></div>
+    <div class="db-card"><h3>Average sales by category</h3><p class="db-sub">Dot = average, line = 95% confidence interval, dashed line = overall average. Terracotta categories differ from the overall average.</p><div class="pp-chart tall" data-draw="ch_forest_cat"></div></div>
+    <div><div class="db-card"><h3>Average sales by outlet type</h3><p class="db-sub">95% confidence intervals.</p><div class="pp-chart short" data-draw="ch_forest_otype"></div></div>
+      <div class="db-card" style="margin-top:18px"><h3>Average sales by location tier</h3><p class="db-sub">95% confidence intervals.</p><div class="pp-chart short" data-draw="ch_forest_tier"></div></div></div>
+  </div>
+  <div class="db-insight"><p>Sales values are spread fairly evenly between about ₹31 and ₹267, with no true outliers; only a handful of high-priced Canned, Dairy and Health and Hygiene items sit beyond two standard deviations. Average sales differ significantly by category (Household and Dairy highest, Baking Goods lowest), but category explains only a small part of the variation (eta squared = <b data-draw="kv" data-source="stats" data-field="value" data-where="statistic=Eta squared (share of variation explained)&amp;group=Avg sales by category" data-fmt="dec3">—</b>, about 1%). Outlet type and location tier make no difference at all.</p>
+  <div class="db-ev"><span>Category ANOVA p <b data-draw="kv" data-source="stats" data-field="p_value" data-where="statistic=ANOVA F&amp;group=Avg sales by category" data-fmt="pval">—</b></span><span>Outlet type p = <b data-draw="kv" data-source="stats" data-field="p_value" data-where="statistic=ANOVA F&amp;group=Avg sales by outlet type" data-fmt="pval">—</b></span><span>Location tier p = <b data-draw="kv" data-source="stats" data-field="p_value" data-where="statistic=ANOVA F&amp;group=Avg sales by location tier" data-fmt="pval">—</b></span></div></div>
+</section>
+
+<section class="db-sec" id="notes">
+  <details><summary>Methods and data notes</summary>
+    <ul class="pp-list">
+      <li><b>Sales is price-like.</b> The file's Sales column ranges from about ₹31 to ₹267 per record and barely changes for the same item across outlets, so it is read as the item's selling value. The currency is not stated; ₹ is assumed.</li>
+      <li><b>Fat content cleaned.</b> "LF" and "low fat" were merged into Low Fat and "reg" into Regular. Non-food categories (Household, Health and Hygiene, Hard Drinks, Others) are all labelled Low Fat, so the fat split mainly separates food from non-food.</li>
+      <li><b>Zero visibility.</b> 526 records have visibility of exactly 0. They are kept in totals, shown separately in the visibility chart, and left out of the decile chart.</li>
+      <li><b>Outlet size is unreliable.</b> Three outlets (OUT010, OUT017, OUT045) are listed with more than one size, so size is not used.</li>
+      <li><b>Item weight</b> is missing for 1,463 records and is not used.</li>
+      <li><b>Tests</b> (significance level 0.05): one-way ANOVA and Kruskal-Wallis with eta squared for average sales by category, outlet type, location tier and fat content; Pearson and Spearman correlation for visibility; chi-square tests with Cramér's V for category and fat mix; IQR fences and z-scores for unusual values; 95% confidence intervals as mean ± 1.96 × SD / √n.</li>
+    </ul>
+    <div class="pp-tw"><table aria-label="All statistics"><thead><tr><th>Area</th><th>Statistic</th><th class="n">Value</th><th class="n">p</th><th>Reading</th></tr></thead><tbody data-draw="tb_tests"></tbody></table></div>
+  </details>
+</section>
+<div class="pp-foot"><span>Data: BlinkIT grocery data, Supermarket Sales Analysis V.2 (8,523 records, 10 outlets). Statistics computed by analysis/stats.py.</span><span>Prepared by Abdulazeem Shaikh</span></div>
+</div></div>
+</div>
+<script src="ss-core.js"></script>
+<script src="ss-draw.js"></script>
+</body>
+</html>
