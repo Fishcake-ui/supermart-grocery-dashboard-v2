@@ -1,8 +1,11 @@
 # Supermarket Sales Analysis Dashboard (V.2)
 
-An interactive dashboard for the BlinkIT supermarket dataset (8,523 product records, 10 outlets). It answers the four objectives in the Sapphire IQ project brief and backs each answer with statistical tests.
+> Part of the portfolio of **Abdulazeem Shaikh** · [Portfolio & CV](https://lscmdigital.org/about/) · [LSCM Digital](https://lscmdigital.org) · [All projects](https://github.com/Fishcake-ui)
 
-**Prepared by Abdulazeem Shaikh**, BBA Logistics and Supply Chain Management, Symbiosis Skills and Professional University, Pune.
+**Stack:** HTML, CSS, JavaScript, D3 v7 · Python (pandas, NumPy, SciPy)  
+**Methods:** ANOVA with effect sizes, correlation testing, distribution and outlier analysis, 95% confidence intervals
+
+An interactive dashboard for the BlinkIT supermarket dataset (8,523 product records, 10 outlets). It answers the four objectives in the Sapphire IQ project brief and backs each answer with statistical tests. Despite the repository name, this is a different dataset from the [Supermart Grocery Sales Dashboard](https://github.com/Fishcake-ui/supermart-grocery-dashboard).
 
 ## Key findings
 
@@ -63,3 +66,13 @@ pip install pandas numpy scipy openpyxl
 python analysis/stats.py data/Supermarket_Sales_Analysis_Dashboard_V2.xlsx outputs
 mv outputs/supermarket_clean.csv data/
 ```
+
+## About the author
+
+**Abdulazeem Shaikh**, Logistics Systems Developer and Student Researcher. BBA Logistics and Supply Chain Management, Symbiosis Skills and Professional University, Pune (2025 to 2028). Founder of [LSCM Digital](https://lscmdigital.org). Lean Six Sigma Master Black Belt.
+
+- Portfolio and CV: [lscmdigital.org/about](https://lscmdigital.org/about/)
+- LinkedIn: [abdulazeem-shaikh](https://www.linkedin.com/in/abdulazeem-shaikh)
+- Email: abdulazeem.shaikh@lscmdigital.org
+
+Built in December 2026 for a Sapphire IQ Business Analytics internship project brief.
